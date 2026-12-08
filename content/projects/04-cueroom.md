@@ -2,5 +2,6 @@
 title: Cueroom
 url: https://cueroom.app
 image: assets/cueroom.mp4
+stack: Go · PocketBase · React · TypeScript · AWS
 ---
-An online workspace for music creators and collaborators to organize projects, upload and share audio and related files, review versions, and exchange feedback.
+A web app where music producers share mixes and stems and clients leave time-coded feedback pinned to the waveform, with threaded replies, shared folders and subscriptions.

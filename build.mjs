@@ -125,15 +125,19 @@ function publication(entry, me) {
   )}</li>`;
 }
 
+// Same row layout as a publication: the tech stack takes the venue's line, the description the authors'.
 function project(entry) {
-  const { title, url, image } = need(entry, 'title');
+  const { title, url, image, stack } = need(entry, 'title');
   const description = renderInline(entry.body.trim().replace(/\s*\n\s*/g, ' '), { links: false });
   return `<li>${linkOrBox(
     'div',
-    'card',
+    'pub',
     url,
-    `${thumb(image, entry.file)}<h3 class="card__title">${escapeHtml(title)}</h3>` +
-      (description ? `<p class="card__desc">${description}</p>` : ''),
+    `${thumb(image, entry.file)}<div class="pub__text">` +
+      `<h3 class="pub__title">${escapeHtml(title)}</h3>` +
+      (stack ? `<p class="pub__venue">${escapeHtml(stack)}</p>` : '') +
+      (description ? `<p class="pub__desc">${description}</p>` : '') +
+      '</div>',
   )}</li>`;
 }
 

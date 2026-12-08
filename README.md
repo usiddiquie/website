@@ -43,7 +43,8 @@ image: assets/paper.gif                                      # optional thumbnai
 
 ### Project (`content/projects/NN-name.md`)
 
-Same idea; the text under the front matter is the one-line description, and the whole card links to `url`.
+Shown in the same row layout as a publication. `stack` (optional) is the grey line under the title,
+the text under the front matter is the short description, and the whole row links to `url`.
 
 ### Thumbnails: videos that play on hover
 
@@ -130,5 +131,5 @@ touched. (Cloudflare Pages would need the domain's nameservers moved to Cloudfla
 
 Tokens in `public/style.css` come from the Figma file (colours, 2px dividers, 4px white thumbnail
 borders, 16px radius, and `--hover` / `--radius-hover` for the rounded background that appears,
-bleeding 8px beyond it, when a publication row or project card is hovered or keyboard-focused). Layout tiers: mobile (≤640px, the 402px design), tablet, desktop (≥1000px,
+bleeding 8px beyond it, when a publication or project row is hovered or keyboard-focused). Layout tiers: mobile (≤640px, the 402px design), tablet, desktop (≥1000px,
 the 1512px design with a 1024px column). Font: Gelasio, self-hosted (`public/fonts/`, OFL).
