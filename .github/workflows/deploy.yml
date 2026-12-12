@@ -26,6 +26,21 @@ jobs:
         run: node --test
       - name: Build site
         run: node build.mjs --strict
+      # The F1 state estimation demo, built from its own repo into
+      # usamas.com/F1StateEstimation/. After build.mjs, which empties dist/,
+      # and after node --test, which would otherwise pick up its tests.
+      # It isn't rebuilt when that repo changes: run this workflow by hand
+      # (Actions > Deploy site > Run workflow) to publish a new version.
+      - name: Check out F1StateEstimation
+        uses: actions/checkout@v7
+        with:
+          repository: usiddiquie/F1StateEstimation
+          path: f1
+      - name: Build F1StateEstimation
+        working-directory: f1
+        run: |
+          npm ci
+          npm run build -- --base=/F1StateEstimation/ --outDir ../dist/F1StateEstimation --emptyOutDir
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
